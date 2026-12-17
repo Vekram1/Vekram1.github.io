@@ -205,7 +205,7 @@ def update_index(entries: list[dict]) -> None:
         return
     index_text = INDEX_HTML.read_text(encoding="utf-8")
     list_html = render_writing_list(entries)
-    pattern = re.compile(r"(<ul class=\"writing-list\">)(.*?)(</ul>)", re.S)
+    pattern = re.compile(r"(<!-- Generated writing entries -->)(.*?)(</ul>)", re.S)
     if not pattern.search(index_text):
         print("Could not find writing list in index.html")
         return
